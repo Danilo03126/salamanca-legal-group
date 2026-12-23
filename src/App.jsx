@@ -4,6 +4,7 @@ import './App.css'
 const areas = [
   {
     id: 'corporativo',
+    imagen: 'https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=1200&q=85',
     nombre: 'Derecho Corporativo',
     numero: '01',
     descripcion: 'Soluciones jurídicas para empresas, sociedades y proyectos empresariales.',
@@ -12,6 +13,7 @@ const areas = [
   },
   {
     id: 'laboral',
+    imagen: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1200&q=85',
     nombre: 'Derecho Laboral',
     numero: '02',
     descripcion: 'Orientación en relaciones entre empleadores y trabajadores.',
@@ -20,6 +22,7 @@ const areas = [
   },
   {
     id: 'civil',
+    imagen: 'https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=85',
     nombre: 'Derecho Civil',
     numero: '03',
     descripcion: 'Contratos, obligaciones, responsabilidad y patrimonio.',
@@ -28,6 +31,7 @@ const areas = [
   },
   {
     id: 'penal',
+    imagen: 'https://images.unsplash.com/photo-1589829545856-d10d557cf95f?auto=format&fit=crop&w=1200&q=85',
     nombre: 'Derecho Penal',
     numero: '04',
     descripcion: 'Orientación jurídica en asuntos y procedimientos penales.',
@@ -36,6 +40,7 @@ const areas = [
   },
   {
     id: 'tributario',
+    imagen: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?auto=format&fit=crop&w=1200&q=85',
     nombre: 'Derecho Tributario',
     numero: '05',
     descripcion: 'Obligaciones fiscales y planeación tributaria responsable.',
@@ -44,6 +49,7 @@ const areas = [
   },
   {
     id: 'inmobiliario',
+    imagen: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=85',
     nombre: 'Derecho Inmobiliario',
     numero: '06',
     descripcion: 'Seguridad jurídica para propiedades y operaciones inmobiliarias.',
@@ -323,12 +329,19 @@ function App() {
 
             <div className="service-card-grid">
               {areas.map((area) => (
-                <button className="service-card" key={area.id} onClick={() => abrirArea(area)}>
+                <button
+                  className="service-card"
+                  key={area.id}
+                  onClick={() => abrirArea(area)}
+                  style={{ '--service-image': `url("${area.imagen}")` }}
+                  aria-label={`Conocer ${area.nombre}`}
+                >
                   <span className="service-card-top"><span>{area.numero} / ÁREA DE PRÁCTICA</span><span className="service-card-arrow">↗</span></span>
-                  <span className="service-card-mark" aria-hidden="true">{['§', '↔', '◇', '⚖', '∑', '⌂'][Number(area.numero) - 1]}</span>
-                  <strong>{area.nombre}</strong>
-                  <span className="service-card-description">{area.descripcion}</span>
-                  <span className="service-card-link">Descubrir área <span>→</span></span>
+                  <span className="service-card-content">
+                    <strong>{area.nombre}</strong>
+                    <span className="service-card-description">{area.descripcion}</span>
+                    <span className="service-card-link">Descubrir área <span>→</span></span>
+                  </span>
                 </button>
               ))}
             </div>
