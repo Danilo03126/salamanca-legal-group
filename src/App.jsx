@@ -274,8 +274,16 @@ function App() {
 
             <section className="values-section">
               <div className="section-kicker">02 / NUESTRO ENFOQUE</div>
-              <h2 className="section-title">Principios que orientan<br /><span>cada decisión.</span></h2>
-              <p className="section-description">Un enfoque centrado en las necesidades y circunstancias de cada cliente.</p>
+
+              <h2 className="section-title">
+                Principios que orientan<br />
+                <span>cada decisión.</span>
+              </h2>
+
+              <p className="section-description">
+                Un enfoque centrado en las necesidades y circunstancias de cada cliente.
+              </p>
+
               <div className="value-grid">
                 {[
                   {
@@ -302,7 +310,6 @@ function App() {
                     key={valor.n}
                     style={{ '--value-image': `url("${valor.imagen}")` }}
                   >
-                    <span className="card-number">{valor.n}</span>
                     <h3>{valor.titulo}</h3>
                     <p>{valor.texto}</p>
                   </article>
