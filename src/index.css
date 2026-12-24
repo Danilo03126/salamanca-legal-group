@@ -1787,14 +1787,6 @@ button {
   z-index: 2;
 }
 
-.value-card .card-number {
-  position: absolute;
-  top: 25px;
-  left: 28px;
-  color: #e1c88e;
-  font-size: 11px;
-  letter-spacing: 2px;
-}
 
 .value-card h3 {
   color: #fff;
