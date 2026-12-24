@@ -113,6 +113,8 @@ function App() {
   const [procesoSeleccionado, setProcesoSeleccionado] = useState(null)
   const [mensajePortal, setMensajePortal] = useState('')
   const [contactoEnviado, setContactoEnviado] = useState(false)
+  const [contactoCargando, setContactoCargando] = useState(false)
+  const [contactoError, setContactoError] = useState('')
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'auto' })
@@ -143,6 +145,52 @@ function App() {
     setVista('contacto')
     setMenuMovil(false)
     setContactoEnviado(false)
+    setContactoError('')
+    setContactoCargando(false)
+  }
+
+  async function enviarContacto(event) {
+    event.preventDefault()
+
+    if (contactoCargando) return
+
+    setContactoCargando(true)
+    setContactoError('')
+    setContactoEnviado(false)
+
+    const formulario = event.currentTarget
+    const datos = new FormData(formulario)
+
+    const solicitud = {
+      nombre: datos.get('nombre'),
+      email: datos.get('email'),
+      motivo: datos.get('motivo'),
+      mensaje: datos.get('mensaje'),
+    }
+
+    try {
+      const respuesta = await fetch('/api/contacto', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(solicitud),
+      })
+
+      const resultado = await respuesta.json()
+
+      if (!respuesta.ok) {
+        throw new Error(resultado.error || 'No se pudo enviar la solicitud.')
+      }
+
+      setContactoEnviado(true)
+      formulario.reset()
+
+    } catch (error) {
+      setContactoError(error.message || 'Ocurrió un error al enviar la solicitud.')
+    } finally {
+      setContactoCargando(false)
+    }
   }
 
   function abrirPortal() {
@@ -416,7 +464,7 @@ function App() {
             <div className="contact-page-heading">
               <div className="section-kicker">SALAMANCA LEGAL GROUP / CONTACTO</div>
               <h1>Conversemos sobre<br /><span>lo que importa.</span></h1>
-              <p>Comparta información general sobre su consulta. Este formulario es una demostración y no envía datos a ningún servidor.</p>
+              <p>Comparta información general sobre su consulta. Nuestro equipo recibirá su solicitud para darle seguimiento.</p>
             </div>
 
             <div className="contact-layout">
@@ -426,32 +474,89 @@ function App() {
                 <p>Indique el área de interés y una breve descripción para organizar su solicitud de demostración.</p>
                 <div className="contact-channel">
                   <span>CANAL DE CONTACTO</span>
-                  <strong>Formulario de demostración</strong>
-                  <small>No se han configurado correo, teléfono ni dirección oficiales.</small>
+                  <strong>Formulario de contacto</strong>
+                  <small>Envíe su solicitud a nuestro equipo.</small>
                 </div>
               </div>
 
-              <form className="contact-form" onSubmit={(event) => { event.preventDefault(); setContactoEnviado(true) }}>
-                <div className="contact-form-heading"><span>FORMULARIO DE CONTACTO</span><span>01 — 04</span></div>
+              <form className="contact-form" onSubmit={enviarContacto}>
+                <div className="contact-form-heading">
+                  <span>FORMULARIO DE CONTACTO</span>
+                  <span>01 — 04</span>
+                </div>
+
                 <label htmlFor="contact-nombre">Nombre completo</label>
-                <input id="contact-nombre" name="nombre" type="text" placeholder="Escriba su nombre" autoComplete="name" required />
+                <input
+                  id="contact-nombre"
+                  name="nombre"
+                  type="text"
+                  placeholder="Escriba su nombre"
+                  autoComplete="name"
+                  maxLength="120"
+                  required
+                />
 
                 <label htmlFor="contact-email">Correo electrónico</label>
-                <input id="contact-email" name="email" type="email" placeholder="nombre@correo.com" autoComplete="email" required />
+                <input
+                  id="contact-email"
+                  name="email"
+                  type="email"
+                  placeholder="nombre@correo.com"
+                  autoComplete="email"
+                  maxLength="254"
+                  required
+                />
 
                 <label htmlFor="contact-motivo">Área de interés</label>
-                <select id="contact-motivo" name="motivo" defaultValue="" required>
+                <select
+                  id="contact-motivo"
+                  name="motivo"
+                  defaultValue=""
+                  required
+                >
                   <option value="" disabled>Seleccione un área</option>
-                  {areas.map((area) => <option key={area.id} value={area.nombre}>{area.nombre}</option>)}
+                  {areas.map((area) => (
+                    <option key={area.id} value={area.nombre}>
+                      {area.nombre}
+                    </option>
+                  ))}
                   <option value="Consulta general">Consulta general</option>
                 </select>
 
                 <label htmlFor="contact-mensaje">Descripción breve</label>
-                <textarea id="contact-mensaje" name="mensaje" rows="5" placeholder="Describa brevemente el motivo de su consulta. Evite incluir información confidencial." required />
+                <textarea
+                  id="contact-mensaje"
+                  name="mensaje"
+                  rows="5"
+                  maxLength="5000"
+                  placeholder="Describa brevemente el motivo de su consulta. Evite incluir información confidencial."
+                  required
+                />
 
-                <button className="primary-btn contact-submit" type="submit">Enviar solicitud de demostración <span>↗</span></button>
-                {contactoEnviado && <p className="contact-success" role="status">Formulario validado correctamente. Esta demostración no ha enviado ni guardado sus datos.</p>}
-                <p className="contact-form-note">Demostración visual. No incluya datos sensibles ni información confidencial.</p>
+                <button
+                  className="primary-btn contact-submit"
+                  type="submit"
+                  disabled={contactoCargando}
+                >
+                  {contactoCargando ? 'Enviando solicitud...' : 'Enviar solicitud'}
+                  {!contactoCargando && <span>↗</span>}
+                </button>
+
+                {contactoEnviado && (
+                  <p className="contact-success" role="status">
+                    Su solicitud fue enviada correctamente. Nos pondremos en contacto con usted.
+                  </p>
+                )}
+
+                {contactoError && (
+                  <p className="contact-error" role="alert">
+                    {contactoError}
+                  </p>
+                )}
+
+                <p className="contact-form-note">
+                  Evite incluir datos sensibles o información confidencial en este formulario.
+                </p>
               </form>
             </div>
             <button className="text-btn back-link" onClick={() => irAInicio()}>← Volver al inicio</button>
