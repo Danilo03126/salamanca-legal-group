@@ -1338,3 +1338,24 @@ button:disabled {
     transition: none;
   }
 }
+
+/* FORZAR VISIBILIDAD DEL TEXTO EN PRINCIPIOS */
+.value-card .card-number {
+  color: #e1c88e !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.value-card h3 {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .7);
+}
+
+.value-card p {
+  color: #ffffff !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, .8);
+}
