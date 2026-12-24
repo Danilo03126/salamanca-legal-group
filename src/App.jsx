@@ -278,11 +278,30 @@ function App() {
               <p className="section-description">Un enfoque centrado en las necesidades y circunstancias de cada cliente.</p>
               <div className="value-grid">
                 {[
-                  { n: '01', titulo: 'Atención personalizada', texto: 'Cada situación merece un análisis adaptado a sus circunstancias.' },
-                  { n: '02', titulo: 'Visión estratégica', texto: 'Evaluamos las implicaciones jurídicas antes de tomar decisiones.' },
-                  { n: '03', titulo: 'Tecnología jurídica', texto: 'Herramientas digitales para facilitar la gestión de información.' },
+                  {
+                    n: '01',
+                    titulo: 'Atención personalizada',
+                    texto: 'Cada situación merece un análisis adaptado a sus circunstancias.',
+                    imagen: 'https://images.unsplash.com/photo-1521737711867-e3b97375f902?auto=format&fit=crop&w=1000&q=85'
+                  },
+                  {
+                    n: '02',
+                    titulo: 'Visión estratégica',
+                    texto: 'Evaluamos las implicaciones jurídicas antes de tomar decisiones.',
+                    imagen: 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1000&q=85'
+                  },
+                  {
+                    n: '03',
+                    titulo: 'Tecnología jurídica',
+                    texto: 'Herramientas digitales para facilitar la gestión de información.',
+                    imagen: 'https://images.unsplash.com/photo-1498050108023-c5249f4df085?auto=format&fit=crop&w=1000&q=85'
+                  },
                 ].map((valor) => (
-                  <article className="value-card" key={valor.n}>
+                  <article
+                    className="value-card"
+                    key={valor.n}
+                    style={{ '--value-image': `url("${valor.imagen}")` }}
+                  >
                     <span className="card-number">{valor.n}</span>
                     <h3>{valor.titulo}</h3>
                     <p>{valor.texto}</p>
