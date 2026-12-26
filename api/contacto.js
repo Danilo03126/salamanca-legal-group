@@ -63,7 +63,7 @@ export default async function handler(req, res) {
 
         const resultado = await resend.emails.send({
             from: 'Salamanca Legal Group <onboarding@resend.dev>',
-            to: ['Kristhiansasa@gmail.com'],
+            to: ['kristhiansasa@gmail.com'],
             replyTo: email,
             subject: `Nueva solicitud de contacto: ${motivo}`,
             text: `
